@@ -1,0 +1,85 @@
+/* Moving colored shapes in the background */
+.svc-page::before,
+.svc-page::after {
+  content: "";
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+  animation: fx-float 6s ease-in-out infinite alternate;
+}
+.svc-page::before { background: #2dd4bf; top: 10%; left: -100px; }
+.svc-page::after { background: #38bdf8; bottom: 0; right: -100px; animation-delay: -3s; }
+@keyframes fx-float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(120px, 90px) scale(1.3); }
+}
+
+/* Top bar slides down */
+.svc-nav { animation: fx-down 1s ease backwards; }
+@keyframes fx-down {
+  from { opacity: 0; translate: 0 -80px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Title rises and keeps shimmering */
+.svc-hero h1 {
+  background: linear-gradient(90deg, #0f766e, #38bdf8, #f59e0b, #0f766e);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fx-rise 1s ease backwards, fx-shine 4s linear infinite;
+}
+.svc-hero p { animation: fx-rise 1s ease 0.3s backwards; }
+@keyframes fx-rise {
+  from { opacity: 0; translate: 0 60px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fx-shine { to { background-position: 300% center; } }
+
+/* Cards and boxes appear one after another */
+.svc-card, .bk-card, .ad-stat { animation: fx-rise 1s ease backwards; }
+.svc-card:nth-child(2), .bk-card:nth-child(2), .ad-stat:nth-child(2) { animation-delay: 0.25s; }
+.svc-card:nth-child(3), .bk-card:nth-child(3), .ad-stat:nth-child(3) { animation-delay: 0.5s; }
+.svc-card:nth-child(4), .bk-card:nth-child(4), .ad-stat:nth-child(4) { animation-delay: 0.75s; }
+.ad-stat:nth-child(5) { animation-delay: 1s; }
+
+.svc-card, .bk-card, .ad-stat { transition: box-shadow 0.3s; }
+.svc-card:hover, .bk-card:hover, .ad-stat:hover {
+  box-shadow: 0 20px 45px rgba(15, 118, 110, 0.4);
+}
+.svc-card-top::before { content: "📍 "; }
+
+/* Buttons grow and glow on hover */
+.svc-page button { transition: scale 0.2s, box-shadow 0.2s; }
+.svc-page button:not(:disabled):hover {
+  scale: 1.1;
+  box-shadow: 0 8px 22px rgba(20, 184, 166, 0.6);
+}
+.svc-page button:not(:disabled):active { scale: 0.95; }
+
+/* Messages pop in */
+.svc-toast > div { animation: fx-pop 0.5s ease; }
+@keyframes fx-pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+
+/* Table rows */
+.ad-table tbody tr:hover { background: rgba(20, 184, 166, 0.15); }
+
+/* Admin chart */
+.fx-chart { max-width: 460px; margin: 20px auto; text-align: center; }
+.fx-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: fx-grow 1.5s ease backwards;
+}
+@keyframes fx-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* If the computer asks for less motion, stop only the background */
+@media (prefers-reduced-motion: reduce) {
+  .svc-page::before, .svc-page::after { animation: none; }
+}
